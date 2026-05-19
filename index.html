@@ -428,10 +428,10 @@
 <div class="hero">
   <div class="hero-logo">Makey Makey</div>
   <h1>You're <span>invited</span> to shape<br>what we do next.</h1>
-  <p>Answer a few quick questions and you're entered to win a Makey Makey kit. Takes about 2 minutes.</p>
+  <p>Answer a few quick questions and you're entered to win a $100 Amazon Gift Card. Takes about 2 minutes.</p>
   <div class="prize-badge">
     <span class="icon">🎉</span>
-    <span>Prize Drawing: <strong>Makey Makey Inventor Kit</strong></span>
+    <span>Prize Drawing: <strong>$100 Amazon Gift Card</strong></span>
   </div>
 </div>
 
@@ -834,7 +834,7 @@
         </label>
         <input type="text" class="text-input" id="q14-other-input" placeholder="e.g. Adult education, homeschool co-op…" style="display:none; margin-top:4px;">
       </div>
-      <div class="q-subtext" style="margin-top:16px; font-style:italic;">Optional — skip if not applicable.</div>
+      <div class="error-msg" id="err-q14">Please select at least one option.</div>
     </div>
     <div class="nav-row">
       <button class="btn-back" onclick="retreat()">← Back</button>
@@ -996,12 +996,12 @@
   <div class="step" id="step-11">
     <div class="entry-card">
       <h2>🎉 One last step — enter the drawing!</h2>
-      <p>You're entered to win a Makey Makey Inventor Kit. We'll announce the winner by email within two weeks.</p>
+      <p>You're entered to win a $100 Amazon Gift Card. We'll announce the winner by email within two weeks.</p>
       <div class="prize-row">
-        <span class="prize-icon">🏆</span>
+        <span class="prize-icon">🎁</span>
         <div>
-          <strong>Makey Makey Inventor Kit</strong>
-          <span>Includes board, alligator clips, USB cable, and full inventor guide</span>
+          <strong>$100 Amazon Gift Card</strong>
+          <span>Winner announced by email within two weeks of the survey closing</span>
         </div>
       </div>
       <div class="field-wrap">
@@ -1138,7 +1138,7 @@
     if (sid === 8)  return radio(8);
     if (sid === 9)  return checks(9);
     if (sid === 13) return checks(13);
-    if (sid === 14) return true;
+    if (sid === 14) return checks(14);
     if (sid === 15) return checks(15);
     return true; // step 10 optional
   }
