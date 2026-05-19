@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makey Makey Community Survey — Win a Makey Makey Kit!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --red:     #EB2033;
+      --maroon:  #AF0E20;
+      --dkred:   #770004;
+      --yellow:  #FFDD17;
+      --green:   #2AB573;
+      --grey:    #6C6E70;
+      --ltgrey:  #F5F5F5;
+      --border:  #E0E0E0;
+      --white:   #FFFFFF;
+      --black:   #000000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #FAFAFA;
+      color: #1A1A1A;
+      line-height: 1.6;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--red);
+      color: var(--white);
+      padding: 52px 24px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: var(--yellow);
+    }
+    .hero-logo {
+      display: inline-block;
+      background: var(--white);
+      color: var(--red);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p {
+      font-size: 17px;
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .prize-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .prize-badge .icon { font-size: 20px; }
+    .prize-badge strong { color: var(--yellow); }
+
+    /* ── Progress ── */
+    .progress-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .progress-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: var(--ltgrey);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--red);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+    .progress-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--grey);
+      white-space: nowrap;
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ── Survey Steps ── */
+    .step {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+    .step.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Question Card ── */
+    .q-card {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 36px 32px 32px;
+      margin-top: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .q-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .q-subtext {
+      font-size: 14px;
+      color: var(--grey);
+      margin-bottom: 24px;
+    }
+
+    /* ── Edu path callout ── */
+    .edu-callout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #F0FBF6;
+      border: 1.5px solid var(--green);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #1a5c3a;
+      font-weight: 500;
+    }
+    .edu-callout .callout-icon { font-size: 18px; flex-shrink: 0; }
+
+    /* ── Radio / Checkbox Options ── */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      font-size: 15px;
+      font-weight: 500;
+      color: #222;
+      user-select: none;
+    }
+    .opt-label:hover {
+      border-color: var(--red);
+      background: #FFF5F6;
+    }
+    .opt-label input { display: none; }
+    .opt-label.selected {
+      border-color: var(--red);
+      background: #FFF5F6;
+      color: var(--maroon);
+    }
+    .opt-indicator {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-label.selected .opt-indicator {
+      border-color: var(--red);
+      background: var(--red);
+    }
+    .opt-indicator::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+      display: none;
+    }
+    .opt-label.selected .opt-indicator::after { display: block; }
+
+    /* Checkbox variant */
+    .opt-label.checkbox .opt-indicator { border-radius: 6px; }
+    .opt-label.checkbox.selected .opt-indicator::after {
+      content: '✓';
+      width: auto; height: auto;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 800;
+      background: none;
+      color: white;
+    }
+
+    /* ── Text Input ── */
+    .text-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s;
+      color: #111;
+    }
+    .text-input:focus { border-color: var(--red); }
+    .text-input::placeholder { color: #BDBDBD; }
+
+    /* ── Navigation ── */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      gap: 12px;
+    }
+    .btn-back {
+      background: none;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--grey);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-back:hover { border-color: var(--grey); color: #333; }
+    .btn-next {
+      flex: 1;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-next:hover { background: var(--maroon); transform: translateY(-1px); }
+    .btn-next:active { transform: translateY(0); }
+    .btn-next:disabled { background: #D0D0D0; cursor: not-allowed; transform: none; }
+
+    /* ── Entry Step ── */
+    .entry-card {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 36px 32px 32px;
+      margin-top: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .entry-card h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .entry-card p {
+      font-size: 14px;
+      color: var(--grey);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .prize-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #FFFBEC;
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .prize-row .prize-icon { font-size: 32px; flex-shrink: 0; }
+    .prize-row strong { font-size: 15px; font-weight: 700; display: block; color: #111; }
+    .prize-row span { font-size: 13px; color: var(--grey); }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+    .field-wrap { margin-bottom: 16px; }
+    .privacy-note {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+    .privacy-note a { color: var(--red); text-decoration: none; }
+
+    /* ── Thank You ── */
+    .thanks-card {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 52px 32px;
+      margin-top: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .thanks-icon { font-size: 56px; margin-bottom: 20px; }
+    .thanks-card h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 12px;
+    }
+    .thanks-card p {
+      font-size: 16px;
+      color: var(--grey);
+      max-width: 380px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .confetti-strip {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red) 0 20px,
+        var(--yellow) 20px 40px,
+        var(--green) 40px 60px,
+        #fff 60px 80px
+      );
+      border-radius: 99px;
+      margin: 0 auto 28px;
+      max-width: 200px;
+    }
+    .social-nudge {
+      font-size: 14px;
+      color: var(--grey);
+      background: var(--ltgrey);
+      border-radius: 10px;
+      padding: 14px 20px;
+    }
+    .social-nudge strong { color: #333; display: block; margin-bottom: 4px; }
+
+    /* ── Error ── */
+    .error-msg {
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 8px;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .q-card, .entry-card, .thanks-card { padding: 24px 20px; }
+      .q-text { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-logo">Makey Makey</div>
+  <h1>You're <span>invited</span> to shape<br>what we do next.</h1>
+  <p>Answer a few quick questions and you're entered to win a Makey Makey kit. Takes about 2 minutes.</p>
+  <div class="prize-badge">
+    <span class="icon">🎉</span>
+    <span>Prize Drawing: <strong>Makey Makey Inventor Kit</strong></span>
+  </div>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-label" id="progressLabel">Question 1</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ══════════════════════════════════════
+       SHARED STEPS (all respondents)
+  ══════════════════════════════════════ -->
+
+  <!-- STEP 1: Role -->
+  <div class="step active" id="step-1">
+    <div class="q-card">
+      <div class="q-number" id="qn-1">Question 1</div>
+      <div class="q-text">What best describes you?</div>
+      <div class="q-subtext">Pick the one that fits best.</div>
+      <div class="options" id="q1-options">
+        <label class="opt-label" data-value="k12-teacher">
+          <input type="radio" name="q1" value="k12-teacher">
+          <span class="opt-indicator"></span> K–12 Teacher
+        </label>
+        <label class="opt-label" data-value="curriculum-coordinator">
+          <input type="radio" name="q1" value="curriculum-coordinator">
+          <span class="opt-indicator"></span> Curriculum Coordinator / Instructional Coach
+        </label>
+        <label class="opt-label" data-value="school-admin">
+          <input type="radio" name="q1" value="school-admin">
+          <span class="opt-indicator"></span> School or Building Administrator (Principal, AP)
+        </label>
+        <label class="opt-label" data-value="district-admin">
+          <input type="radio" name="q1" value="district-admin">
+          <span class="opt-indicator"></span> District Administrator or Buyer
+        </label>
+        <label class="opt-label" data-value="edtech-librarian">
+          <input type="radio" name="q1" value="edtech-librarian">
+          <span class="opt-indicator"></span> Ed Tech Coordinator / Librarian / Media Specialist
+        </label>
+        <label class="opt-label" data-value="afterschool-educator">
+          <input type="radio" name="q1" value="afterschool-educator">
+          <span class="opt-indicator"></span> After-School / Camp Educator
+        </label>
+        <label class="opt-label" data-value="parent">
+          <input type="radio" name="q1" value="parent">
+          <span class="opt-indicator"></span> Parent / Caregiver
+        </label>
+        <label class="opt-label" data-value="maker-hobbyist">
+          <input type="radio" name="q1" value="maker-hobbyist">
+          <span class="opt-indicator"></span> Maker / Hobbyist
+        </label>
+        <label class="opt-label" data-value="other">
+          <input type="radio" name="q1" value="other">
+          <span class="opt-indicator"></span> Something else
+        </label>
+      </div>
+      <div class="error-msg" id="err-q1">Please pick an option to continue.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Ownership -->
+  <div class="step" id="step-2">
+    <div class="q-card">
+      <div class="q-number" id="qn-2">Question 2</div>
+      <div class="q-text">Do you own a Makey Makey?</div>
+      <div class="q-subtext">This helps us send you content that's actually useful for where you are.</div>
+      <div class="options" id="q2-options">
+        <label class="opt-label" data-value="yes-one">
+          <input type="radio" name="q2" value="yes-one">
+          <span class="opt-indicator"></span> Yes — I have one
+        </label>
+        <label class="opt-label" data-value="yes-multiple">
+          <input type="radio" name="q2" value="yes-multiple">
+          <span class="opt-indicator"></span> Yes — I have several (classroom set or more)
+        </label>
+        <label class="opt-label" data-value="no-interested">
+          <input type="radio" name="q2" value="no-interested">
+          <span class="opt-indicator"></span> Not yet, but I want one
+        </label>
+        <label class="opt-label" data-value="no-exploring">
+          <input type="radio" name="q2" value="no-exploring">
+          <span class="opt-indicator"></span> Just exploring for now
+        </label>
+      </div>
+      <div class="error-msg" id="err-q2">Please pick an option to continue.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Use cases (all respondents) -->
+  <div class="step" id="step-3">
+    <div class="q-card">
+      <div class="q-number" id="qn-3">Question 3</div>
+      <div class="q-text">How do you (or would you) use Makey Makey?</div>
+      <div class="q-subtext">Select all that apply.</div>
+      <div class="options" id="q3-options">
+        <label class="opt-label checkbox" data-value="classroom-lessons">
+          <input type="checkbox" name="q3" value="classroom-lessons">
+          <span class="opt-indicator"></span> Classroom lessons
+        </label>
+        <label class="opt-label checkbox" data-value="coding-cs">
+          <input type="checkbox" name="q3" value="coding-cs">
+          <span class="opt-indicator"></span> Teaching coding / computer science
+        </label>
+        <label class="opt-label checkbox" data-value="art-music">
+          <input type="checkbox" name="q3" value="art-music">
+          <span class="opt-indicator"></span> Art, music, or creative projects
+        </label>
+        <label class="opt-label checkbox" data-value="after-school-club">
+          <input type="checkbox" name="q3" value="after-school-club">
+          <span class="opt-indicator"></span> After-school club or maker space
+        </label>
+        <label class="opt-label checkbox" data-value="home-projects">
+          <input type="checkbox" name="q3" value="home-projects">
+          <span class="opt-indicator"></span> Home / personal projects
+        </label>
+        <label class="opt-label checkbox" data-value="not-sure-yet">
+          <input type="checkbox" name="q3" value="not-sure-yet">
+          <span class="opt-indicator"></span> I'm not sure yet
+        </label>
+      </div>
+      <div class="error-msg" id="err-q3">Please select at least one option.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       EDU PATH STEPS (steps 4–7)
+  ══════════════════════════════════════ -->
+
+  <!-- STEP 4 [EDU]: How many kits? -->
+  <div class="step" id="step-4">
+    <div class="q-card">
+      <div class="q-number" id="qn-4">Question 4</div>
+      <div class="q-text">How many Makey Makey kits are you looking to get?</div>
+      <div class="q-subtext">This helps us make sure we send you the right pricing and resources.</div>
+      <div class="options" id="q4-options">
+        <label class="opt-label" data-value="1">
+          <input type="radio" name="q4" value="1">
+          <span class="opt-indicator"></span> Just 1
+        </label>
+        <label class="opt-label" data-value="2-5">
+          <input type="radio" name="q4" value="2-5">
+          <span class="opt-indicator"></span> 2–5 kits
+        </label>
+        <label class="opt-label" data-value="6-30">
+          <input type="radio" name="q4" value="6-30">
+          <span class="opt-indicator"></span> 6–30 (classroom set)
+        </label>
+        <label class="opt-label" data-value="31-plus">
+          <input type="radio" name="q4" value="31-plus">
+          <span class="opt-indicator"></span> 30+ (school or district scale)
+        </label>
+        <label class="opt-label" data-value="not-sure">
+          <input type="radio" name="q4" value="not-sure">
+          <span class="opt-indicator"></span> Not sure yet
+        </label>
+      </div>
+      <div class="error-msg" id="err-q4">Please pick an option to continue.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5 [EDU]: Purchase timeline -->
+  <div class="step" id="step-5">
+    <div class="q-card">
+      <div class="q-number" id="qn-5">Question 5</div>
+      <div class="q-text">When are you planning to make a purchase?</div>
+      <div class="q-subtext">No pressure — just helps us time our outreach appropriately.</div>
+      <div class="options" id="q5-options">
+        <label class="opt-label" data-value="within-month">
+          <input type="radio" name="q5" value="within-month">
+          <span class="opt-indicator"></span> In the next month
+        </label>
+        <label class="opt-label" data-value="this-semester">
+          <input type="radio" name="q5" value="this-semester">
+          <span class="opt-indicator"></span> This semester
+        </label>
+        <label class="opt-label" data-value="this-school-year">
+          <input type="radio" name="q5" value="this-school-year">
+          <span class="opt-indicator"></span> This school year
+        </label>
+        <label class="opt-label" data-value="researching">
+          <input type="radio" name="q5" value="researching">
+          <span class="opt-indicator"></span> Just researching for now
+        </label>
+        <label class="opt-label" data-value="already-bought">
+          <input type="radio" name="q5" value="already-bought">
+          <span class="opt-indicator"></span> Already bought what I need
+        </label>
+      </div>
+      <div class="error-msg" id="err-q5">Please pick an option to continue.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 6 [EDU]: Budget status -->
+  <div class="step" id="step-6">
+    <div class="q-card">
+      <div class="q-number" id="qn-6">Question 6</div>
+      <div class="q-text">Where does your budget stand?</div>
+      <div class="q-subtext">This helps us send the right resources — pricing info, grant guides, approval letters, etc.</div>
+      <div class="options" id="q6-options">
+        <label class="opt-label" data-value="approved-ready">
+          <input type="radio" name="q6" value="approved-ready">
+          <span class="opt-indicator"></span> Budget is approved and ready to go
+        </label>
+        <label class="opt-label" data-value="need-approval">
+          <input type="radio" name="q6" value="need-approval">
+          <span class="opt-indicator"></span> I need to get approval first
+        </label>
+        <label class="opt-label" data-value="grant-donors">
+          <input type="radio" name="q6" value="grant-donors">
+          <span class="opt-indicator"></span> Applying for a grant or using DonorsChoose
+        </label>
+        <label class="opt-label" data-value="no-budget-yet">
+          <input type="radio" name="q6" value="no-budget-yet">
+          <span class="opt-indicator"></span> No budget yet — just exploring
+        </label>
+      </div>
+      <div class="error-msg" id="err-q6">Please pick an option to continue.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 7 [EDU]: What info would convince you? -->
+  <div class="step" id="step-7">
+    <div class="q-card">
+      <div class="q-number" id="qn-7">Question 7</div>
+      <div class="q-text">What information would help you make the case for Makey Makey?</div>
+      <div class="q-subtext">Select everything that would be genuinely useful to you.</div>
+      <div class="options" id="q7-options">
+        <label class="opt-label checkbox" data-value="teacher-training">
+          <input type="checkbox" name="q7" value="teacher-training">
+          <span class="opt-indicator"></span> Teacher training resources and professional development
+        </label>
+        <label class="opt-label checkbox" data-value="lesson-plans">
+          <input type="checkbox" name="q7" value="lesson-plans">
+          <span class="opt-indicator"></span> Ready-to-use lesson plans and student project guides
+        </label>
+        <label class="opt-label checkbox" data-value="academic-efficacy">
+          <input type="checkbox" name="q7" value="academic-efficacy">
+          <span class="opt-indicator"></span> Research on academic gains and classroom efficacy
+        </label>
+        <label class="opt-label checkbox" data-value="neurodivergent">
+          <input type="checkbox" name="q7" value="neurodivergent">
+          <span class="opt-indicator"></span> Support for neurodivergent learners (ADHD, autism, sensory)
+        </label>
+        <label class="opt-label checkbox" data-value="equity-accessibility">
+          <input type="checkbox" name="q7" value="equity-accessibility">
+          <span class="opt-indicator"></span> Equity and accessibility outcomes
+        </label>
+        <label class="opt-label checkbox" data-value="gender-gap">
+          <input type="checkbox" name="q7" value="gender-gap">
+          <span class="opt-indicator"></span> Closing the gender gap in STEM
+        </label>
+        <label class="opt-label checkbox" data-value="district-compliance">
+          <input type="checkbox" name="q7" value="district-compliance">
+          <span class="opt-indicator"></span> District requirements — student privacy (COPPA/FERPA), ADA accessibility, bulk pricing
+        </label>
+        <label class="opt-label checkbox" data-value="afterschool-library">
+          <input type="checkbox" name="q7" value="afterschool-library">
+          <span class="opt-indicator"></span> After-school, library, or maker space program guides
+        </label>
+        <label class="opt-label checkbox" data-value="success-stories">
+          <input type="checkbox" name="q7" value="success-stories">
+          <span class="opt-indicator"></span> Classroom success stories from teachers like me
+        </label>
+        <label class="opt-label checkbox" data-value="other" id="q7-other-label">
+          <input type="checkbox" name="q7" value="other" id="q7-other-check" onchange="toggleOtherInput('q7-other-check','q7-other-input')">
+          <span class="opt-indicator"></span> Other — let us know
+        </label>
+        <input type="text" class="text-input" id="q7-other-input" placeholder="What would help you most?" style="display:none; margin-top:4px;">
+      </div>
+      <div class="error-msg" id="err-q7">Please select at least one option.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+
+  <!-- STEP 13 [EDU]: Buying barriers -->
+  <div class="step" id="step-13">
+    <div class="q-card">
+      <div class="q-number" id="qn-13">Question 7</div>
+      <div class="q-text">What's standing between you and moving forward with Makey Makey?</div>
+      <div class="q-subtext">Select everything that applies — we'll send resources that address these directly.</div>
+      <div class="options" id="q13-options">
+        <label class="opt-label checkbox" data-value="admin-it-approval">
+          <input type="checkbox" name="q13" value="admin-it-approval">
+          <span class="opt-indicator"></span> Waiting on administrator or IT approval
+        </label>
+        <label class="opt-label checkbox" data-value="district-guidelines">
+          <input type="checkbox" name="q13" value="district-guidelines">
+          <span class="opt-indicator"></span> Not sure Makey Makey meets my district guidelines
+        </label>
+        <label class="opt-label checkbox" data-value="curriculum-alignment">
+          <input type="checkbox" name="q13" value="curriculum-alignment">
+          <span class="opt-indicator"></span> Need to align it with curriculum standards
+        </label>
+        <label class="opt-label checkbox" data-value="unsure-how-to-use">
+          <input type="checkbox" name="q13" value="unsure-how-to-use">
+          <span class="opt-indicator"></span> Unsure how to use Makey Makey in my classroom
+        </label>
+        <label class="opt-label checkbox" data-value="unsure-effective">
+          <input type="checkbox" name="q13" value="unsure-effective">
+          <span class="opt-indicator"></span> Unsure if Makey Makey is an effective tool for my classroom
+        </label>
+        <label class="opt-label checkbox" data-value="need-pilot">
+          <input type="checkbox" name="q13" value="need-pilot">
+          <span class="opt-indicator"></span> Need to run a pilot or trial first
+        </label>
+        <label class="opt-label checkbox" data-value="need-pd">
+          <input type="checkbox" name="q13" value="need-pd">
+          <span class="opt-indicator"></span> Need professional development or training support first
+        </label>
+        <label class="opt-label checkbox" data-value="budget-not-final">
+          <input type="checkbox" name="q13" value="budget-not-final">
+          <span class="opt-indicator"></span> Price or budget isn't finalized yet
+        </label>
+        <label class="opt-label checkbox" data-value="nothing-ready">
+          <input type="checkbox" name="q13" value="nothing-ready">
+          <span class="opt-indicator"></span> Nothing — I'm ready to move forward
+        </label>
+      </div>
+      <div class="error-msg" id="err-q13">Please select at least one option.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 14 [EDU]: Grade level -->
+  <div class="step" id="step-14">
+    <div class="q-card">
+      <div class="q-number" id="qn-14">Question 8</div>
+      <div class="q-text">What grade level(s) do you work with?</div>
+      <div class="q-subtext">Select all that apply.</div>
+      <div class="options" id="q14-options">
+        <label class="opt-label checkbox" data-value="prek-k">
+          <input type="checkbox" name="q14" value="prek-k">
+          <span class="opt-indicator"></span> Pre-K / Kindergarten
+        </label>
+        <label class="opt-label checkbox" data-value="grades-1-2">
+          <input type="checkbox" name="q14" value="grades-1-2">
+          <span class="opt-indicator"></span> Grades 1–2
+        </label>
+        <label class="opt-label checkbox" data-value="grades-3-5">
+          <input type="checkbox" name="q14" value="grades-3-5">
+          <span class="opt-indicator"></span> Grades 3–5
+        </label>
+        <label class="opt-label checkbox" data-value="grades-6-8">
+          <input type="checkbox" name="q14" value="grades-6-8">
+          <span class="opt-indicator"></span> Grades 6–8 (Middle School)
+        </label>
+        <label class="opt-label checkbox" data-value="grades-9-12">
+          <input type="checkbox" name="q14" value="grades-9-12">
+          <span class="opt-indicator"></span> Grades 9–12 (High School)
+        </label>
+        <label class="opt-label checkbox" data-value="college">
+          <input type="checkbox" name="q14" value="college">
+          <span class="opt-indicator"></span> College / Higher Education
+        </label>
+        <label class="opt-label checkbox" data-value="not-classroom">
+          <input type="checkbox" name="q14" value="not-classroom">
+          <span class="opt-indicator"></span> I'm not in a classroom (admin, coordinator, buyer)
+        </label>
+        <label class="opt-label checkbox" data-value="other">
+          <input type="checkbox" name="q14" value="other" id="q14-other-check" onchange="toggleOtherInput('q14-other-check','q14-other-input')">
+          <span class="opt-indicator"></span> Other — let us know
+        </label>
+        <input type="text" class="text-input" id="q14-other-input" placeholder="e.g. Adult education, homeschool co-op…" style="display:none; margin-top:4px;">
+      </div>
+      <div class="q-subtext" style="margin-top:16px; font-style:italic;">Optional — skip if not applicable.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 15 [EDU]: Subject content interest -->
+  <div class="step" id="step-15">
+    <div class="q-card">
+      <div class="q-number" id="qn-15">Question 9</div>
+      <div class="q-text">Which school subjects would you most like Makey Makey content for?</div>
+      <div class="q-subtext">Select all that apply — this directly shapes what we create.</div>
+      <div class="options" id="q15-options">
+        <label class="opt-label checkbox" data-value="math">
+          <input type="checkbox" name="q15" value="math">
+          <span class="opt-indicator"></span> Math (fractions, measurement, number sense)
+        </label>
+        <label class="opt-label checkbox" data-value="science">
+          <input type="checkbox" name="q15" value="science">
+          <span class="opt-indicator"></span> Science (experiments, biology, physics, earth science)
+        </label>
+        <label class="opt-label checkbox" data-value="language-arts">
+          <input type="checkbox" name="q15" value="language-arts">
+          <span class="opt-indicator"></span> Language Arts / ELA (storytelling, phonics, vocabulary)
+        </label>
+        <label class="opt-label checkbox" data-value="social-studies">
+          <input type="checkbox" name="q15" value="social-studies">
+          <span class="opt-indicator"></span> Social Studies / History
+        </label>
+        <label class="opt-label checkbox" data-value="coding-cs">
+          <input type="checkbox" name="q15" value="coding-cs">
+          <span class="opt-indicator"></span> Coding &amp; Computer Science
+        </label>
+        <label class="opt-label checkbox" data-value="art-music">
+          <input type="checkbox" name="q15" value="art-music">
+          <span class="opt-indicator"></span> Art &amp; Music
+        </label>
+        <label class="opt-label checkbox" data-value="special-ed">
+          <input type="checkbox" name="q15" value="special-ed">
+          <span class="opt-indicator"></span> Special Education / Resource Room
+        </label>
+        <label class="opt-label checkbox" data-value="cross-curricular">
+          <input type="checkbox" name="q15" value="cross-curricular">
+          <span class="opt-indicator"></span> Cross-curricular / Any subject
+        </label>
+      </div>
+      <div class="error-msg" id="err-q15">Please select at least one option.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       NON-EDU PATH STEP (step 8)
+  ══════════════════════════════════════ -->
+
+  <!-- STEP 8 [NON-EDU]: Buying barrier -->
+  <div class="step" id="step-8">
+    <div class="q-card">
+      <div class="q-number" id="qn-8">Question 4</div>
+      <div class="q-text">What's the biggest thing holding you back from buying?</div>
+      <div class="q-subtext">Be honest — this helps us a lot.</div>
+      <div class="options" id="q8-options">
+        <label class="opt-label" data-value="price">
+          <input type="radio" name="q8" value="price">
+          <span class="opt-indicator"></span> Price — it's a stretch for my budget
+        </label>
+        <label class="opt-label" data-value="need-ideas">
+          <input type="radio" name="q8" value="need-ideas">
+          <span class="opt-indicator"></span> I need more project ideas or inspiration
+        </label>
+        <label class="opt-label" data-value="nothing-plan-to-buy">
+          <input type="radio" name="q8" value="nothing-plan-to-buy">
+          <span class="opt-indicator"></span> Nothing — I plan to buy soon
+        </label>
+        <label class="opt-label" data-value="already-have-enough">
+          <input type="radio" name="q8" value="already-have-enough">
+          <span class="opt-indicator"></span> I already have what I need
+        </label>
+        <label class="opt-label" data-value="not-sure-right-fit">
+          <input type="radio" name="q8" value="not-sure-right-fit">
+          <span class="opt-indicator"></span> I'm not sure it's the right fit for me
+        </label>
+      </div>
+      <div class="error-msg" id="err-q8">Please pick an option to continue.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       SHARED CLOSING STEPS (all respondents)
+  ══════════════════════════════════════ -->
+
+  <!-- STEP 9: Content preference -->
+  <div class="step" id="step-9">
+    <div class="q-card">
+      <div class="q-number" id="qn-9">Question 5</div>
+      <div class="q-text">What kind of content would you love more of from us?</div>
+      <div class="q-subtext">Select all that apply.</div>
+      <div class="options" id="q9-options">
+        <label class="opt-label checkbox" data-value="project-tutorials">
+          <input type="checkbox" name="q9" value="project-tutorials">
+          <span class="opt-indicator"></span> Step-by-step project tutorials
+        </label>
+        <label class="opt-label checkbox" data-value="lesson-plans">
+          <input type="checkbox" name="q9" value="lesson-plans">
+          <span class="opt-indicator"></span> Ready-to-use lesson plans
+        </label>
+        <label class="opt-label checkbox" data-value="student-examples">
+          <input type="checkbox" name="q9" value="student-examples">
+          <span class="opt-indicator"></span> Student and classroom success stories
+        </label>
+        <label class="opt-label checkbox" data-value="new-products">
+          <input type="checkbox" name="q9" value="new-products">
+          <span class="opt-indicator"></span> New product announcements
+        </label>
+        <label class="opt-label checkbox" data-value="deals">
+          <input type="checkbox" name="q9" value="deals">
+          <span class="opt-indicator"></span> Sales and special deals
+        </label>
+      </div>
+      <div class="error-msg" id="err-q9">Please select at least one option.</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 10: Open-ended -->
+  <div class="step" id="step-10">
+    <div class="q-card">
+      <div class="q-number" id="qn-10">Last question</div>
+      <div class="q-text">Anything you wish we knew about you or your classroom?</div>
+      <div class="q-subtext">Optional — but we actually read these. 🙂</div>
+      <textarea
+        class="text-input"
+        id="q10-text"
+        rows="4"
+        placeholder="e.g. "I teach 3rd grade in a Title I school and I'm always looking for low-cost ways to bring STEM to life…""
+        style="resize: vertical;"
+      ></textarea>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+      <button class="btn-next" onclick="advance()">Enter the Drawing →</button>
+    </div>
+  </div>
+
+  <!-- STEP 11: Prize Entry -->
+  <div class="step" id="step-11">
+    <div class="entry-card">
+      <h2>🎉 One last step — enter the drawing!</h2>
+      <p>You're entered to win a Makey Makey Inventor Kit. We'll announce the winner by email within two weeks.</p>
+      <div class="prize-row">
+        <span class="prize-icon">🏆</span>
+        <div>
+          <strong>Makey Makey Inventor Kit</strong>
+          <span>Includes board, alligator clips, USB cable, and full inventor guide</span>
+        </div>
+      </div>
+      <div class="field-wrap">
+        <label class="field-label" for="entry-name">Your first name</label>
+        <input class="text-input" type="text" id="entry-name" placeholder="Ada" autocomplete="given-name">
+        <div class="error-msg" id="err-name">Please enter your name.</div>
+      </div>
+      <div class="field-wrap">
+        <label class="field-label" for="entry-email">Email address</label>
+        <input class="text-input" type="email" id="entry-email" placeholder="ada@school.edu" autocomplete="email">
+        <div class="error-msg" id="err-email">Please enter a valid email address.</div>
+      </div>
+      <button class="btn-next" onclick="submitSurvey()" style="width:100%; margin-top: 8px;">Submit &amp; Enter Drawing 🎉</button>
+      <p class="privacy-note">By submitting, you agree to our <a href="#">Privacy Policy</a>. We won't share your data or add you to new lists — you're already on ours. One entry per person.</p>
+    </div>
+    <div class="nav-row" style="margin-top: 12px;">
+      <button class="btn-back" onclick="retreat()">← Back</button>
+    </div>
+  </div>
+
+  <!-- STEP 12: Thank You -->
+  <div class="step" id="step-12">
+    <div class="thanks-card">
+      <div class="thanks-icon">✅</div>
+      <h2>You're in the drawing!</h2>
+      <div class="confetti-strip"></div>
+      <p>Thanks for sharing — this genuinely helps us build better resources for you. We'll announce the winner within two weeks.</p>
+      <div class="social-nudge">
+        <strong>Know a fellow educator who'd love Makey Makey?</strong>
+        Forward this to them — the more the merrier.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ── Path definitions ──
+  const EDU_ROLES = ['k12-teacher','curriculum-coordinator','school-admin','district-admin','edtech-librarian','afterschool-educator'];
+
+  // Steps 4-7 are edu-only; step 8 is non-edu only
+  const EDU_PATH     = [1, 2, 3, 4, 5, 6, 13, 14, 15, 7, 9, 10, 11, 12];
+  const NON_EDU_PATH = [1, 2, 3, 8, 9, 10, 11, 12];
+
+  // Steps that count as "questions" (not entry/thanks)
+  const EDU_Q_STEPS     = [1,2,3,4,5,6,13,14,15,7,9,10];
+  const NON_EDU_Q_STEPS = [1,2,3,8,9,10];
+
+  let currentPath  = NON_EDU_PATH;
+  let qSteps       = NON_EDU_Q_STEPS;
+  let pathIndex    = 0; // index within currentPath
+  let answers      = {};
+
+  // ── Helpers ──
+  function currentStepId() { return currentPath[pathIndex]; }
+
+  function isEduPath() {
+    const sel = document.querySelector('input[name="q1"]:checked');
+    return sel && EDU_ROLES.includes(sel.value);
+  }
+
+  function questionNumber(stepId) {
+    const idx = qSteps.indexOf(stepId);
+    if (idx === -1) return null;
+    return idx + 1;
+  }
+
+  // ── Progress ──
+  function updateProgress() {
+    const sid  = currentStepId();
+    const qNum = questionNumber(sid);
+    const fill = document.getElementById('progressFill');
+    const lbl  = document.getElementById('progressLabel');
+
+    if (qNum !== null) {
+      const pct = Math.round(((qNum - 1) / qSteps.length) * 100);
+      fill.style.width = pct + '%';
+      lbl.textContent  = `Question ${qNum} of ${qSteps.length}`;
+      // Update in-card question number
+      const qnEl = document.getElementById(`qn-${sid}`);
+      if (qnEl) {
+        if (sid === 10) {
+          qnEl.textContent = 'Last question';
+        } else {
+          qnEl.textContent = `Question ${qNum} of ${qSteps.length}`;
+        }
+      }
+    } else if (sid === 11) {
+      fill.style.width = '95%';
+      lbl.textContent  = 'Almost done!';
+    } else {
+      fill.style.width = '100%';
+      lbl.textContent  = 'Done!';
+    }
+  }
+
+  // ── "Other" write-in toggle ──
+  function toggleOtherInput(checkId, inputId) {
+    const chk = document.getElementById(checkId);
+    const inp = document.getElementById(inputId);
+    inp.style.display = chk.checked ? 'block' : 'none';
+    if (chk.checked) inp.focus();
+    chk.closest('.opt-label').classList.toggle('selected', chk.checked);
+  }
+
+  // ── Option interactivity ──
+  document.querySelectorAll('.opt-label input[type="radio"]').forEach(input => {
+    input.addEventListener('change', function () {
+      const name = this.name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.closest('.opt-label').classList.remove('selected');
+      });
+      this.closest('.opt-label').classList.add('selected');
+    });
+  });
+
+  document.querySelectorAll('.opt-label input[type="checkbox"]').forEach(input => {
+    input.addEventListener('change', function () {
+      this.closest('.opt-label').classList.toggle('selected', this.checked);
+    });
+  });
+
+  // ── Validation ──
+  function validate(sid) {
+    const radio = n => { const v = document.querySelector(`input[name="q${n}"]:checked`); const e = document.getElementById(`err-q${n}`); e.classList.toggle('visible', !v); return !!v; };
+    const checks = n => { const vs = document.querySelectorAll(`input[name="q${n}"]:checked`); const e = document.getElementById(`err-q${n}`); e.classList.toggle('visible', vs.length === 0); return vs.length > 0; };
+    if (sid === 1)  return radio(1);
+    if (sid === 2)  return radio(2);
+    if (sid === 3)  return checks(3);
+    if (sid === 4)  return radio(4);
+    if (sid === 5)  return radio(5);
+    if (sid === 6)  return radio(6);
+    if (sid === 7)  return checks(7);
+    if (sid === 8)  return radio(8);
+    if (sid === 9)  return checks(9);
+    if (sid === 13) return checks(13);
+    if (sid === 14) return true;
+    if (sid === 15) return checks(15);
+    return true; // step 10 optional
+  }
+
+  // ── Collect ──
+  function collect(sid) {
+    const r  = n => document.querySelector(`input[name="q${n}"]:checked`)?.value;
+    const cs = n => [...document.querySelectorAll(`input[name="q${n}"]:checked`)].map(i => i.value);
+    if (sid === 1)  answers.role          = r(1);
+    if (sid === 2)  answers.ownership     = r(2);
+    if (sid === 3)  answers.uses          = cs(3);
+    if (sid === 4)  answers.quantity      = r(4);
+    if (sid === 5)  answers.timeline      = r(5);
+    if (sid === 6)  answers.budget        = r(6);
+    if (sid === 7) {
+      answers.convincers = cs(7);
+      const otherText = document.getElementById('q7-other-input').value.trim();
+      if (otherText) answers.convincersOther = otherText;
+    }
+    if (sid === 8)  answers.barrier       = r(8);
+    if (sid === 9)  answers.content       = cs(9);
+    if (sid === 13) answers.eduBarriers   = cs(13);
+    if (sid === 14) {
+      answers.gradeLevels = cs(14);
+      const otherText = document.getElementById('q14-other-input').value.trim();
+      if (otherText) answers.gradeLevelsOther = otherText;
+    }
+    if (sid === 15) answers.subjects      = cs(15);
+    if (sid === 10) answers.freeText      = document.getElementById('q10-text').value.trim();
+  }
+
+  // ── Navigation ──
+  function showStep(idx) {
+    document.getElementById(`step-${currentStepId()}`).classList.remove('active');
+    pathIndex = idx;
+    document.getElementById(`step-${currentStepId()}`).classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function advance() {
+    const sid = currentStepId();
+    if (!validate(sid)) return;
+    collect(sid);
+
+    // After Q1: lock in the path
+    if (sid === 1) {
+      if (isEduPath()) {
+        currentPath = EDU_PATH;
+        qSteps      = EDU_Q_STEPS;
+      } else {
+        currentPath = NON_EDU_PATH;
+        qSteps      = NON_EDU_Q_STEPS;
+      }
+      // Reset pathIndex to 0 (still on step 1, now with correct path)
+      pathIndex = 0;
+    }
+
+    showStep(pathIndex + 1);
+  }
+
+  function retreat() {
+    if (pathIndex === 0) return;
+    showStep(pathIndex - 1);
+  }
+
+  // ── Submit ──
+  function submitSurvey() {
+    const name       = document.getElementById('entry-name').value.trim();
+    const email      = document.getElementById('entry-email').value.trim();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    document.getElementById('err-name').classList.toggle('visible', !name);
+    document.getElementById('err-email').classList.toggle('visible', !emailValid);
+    if (!name || !emailValid) return;
+
+    answers.name  = name;
+    answers.email = email;
+    answers.path  = isEduPath() ? 'edu' : 'non-edu';
+
+    // ── TODO: Wire to your form backend ──
+    // fetch('/api/survey', { method:'POST', body: JSON.stringify(answers), headers:{'Content-Type':'application/json'} })
+    // Or: Formspree endpoint, Klaviyo event, Netlify form, Google Apps Script
+    console.log('Survey submitted:', JSON.stringify(answers, null, 2));
+
+    // Move to thanks step
+    document.getElementById(`step-${currentStepId()}`).classList.remove('active');
+    document.getElementById('step-12').classList.add('active');
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressLabel').textContent = 'Done!';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Init ──
+  updateProgress();
+</script>
+</body>
+</html>
